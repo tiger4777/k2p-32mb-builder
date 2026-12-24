@@ -265,7 +265,6 @@ jobs:
           CONFIG_PACKAGE_luci-app-wifischedule=y
           
           CFGEOF
-          
           make defconfig
           
           echo "===== 写入的 .config ====="
