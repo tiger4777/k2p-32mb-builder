@@ -180,6 +180,7 @@ jobs:
       # ------------------------------------------------------------------
       - name: 更新并安装 feeds
         run: |
+          set -x
           cd "$SRC"
           # 追加第三方 feed（kiddin9，收录 cifs-mount/frps/iptvhelper/oaf 等）
           sed -i '1i src-git kiddin9 https://github.com/kiddin9/kiddin9_packages' feeds.conf.default
