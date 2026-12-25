@@ -20,6 +20,13 @@ luci + 中文、WireGuard、DDNS-GO、MSD Lite（组播转单播）、UPnP、Vlm
 
 `phicomm_k2p-squashfs-sysupgrade.bin` 直接 sysupgrade 刷入（32MB 硬改机）；首次建议先备份原厂分区。
 
+## 进入系统
+
+网卡改回自动获取 IP
+访问 http://192.168.1.1（ImmortalWrt 默认地址）
+用户名 root，密码为空 → 进去第一件事就是设置密码
+以后升级：LuCI → 系统 → 备份/刷写固件 → 上传新的 -mtkuboot-squashfs-sysupgrade.bin （不勾「保留配置」可以彻底重置），或在 SSH 里 sysupgrade -n /tmp/新固件.bin。
+
 ## 说明
 
 本仓库由 `Cyrusjy/ax6000-builder` 拆分而来，workflow 完全自包含（克隆源码 + 内联 Python 补丁 + 内联 .config），不依赖其他仓库。
