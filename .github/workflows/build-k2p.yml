@@ -198,7 +198,7 @@ jobs:
           # 补装第三方包
           ./scripts/feeds install \
             luci-app-cifs-mount luci-app-frps \
-            luci-app-iptvhelper luci-app-oaf luci-app-broadbandacc \
+            luci-app-oaf luci-app-broadbandacc \
             luci-app-wifischedule luci-app-hd-idle
 
       # ------------------------------------------------------------------
@@ -268,8 +268,7 @@ jobs:
           # FRPS 服务端
           CONFIG_PACKAGE_luci-app-frps=y
 
-          # IPTV 助手 / 上网行为审计 / 宽带账号
-          CONFIG_PACKAGE_luci-app-iptvhelper=y
+          # 应用过滤 / 宽带账号
           CONFIG_PACKAGE_luci-app-oaf=y
           CONFIG_PACKAGE_luci-app-broadbandacc=y
 
