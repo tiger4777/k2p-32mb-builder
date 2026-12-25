@@ -200,7 +200,7 @@ jobs:
             luci-app-cifs-mount luci-app-frps \
             luci-app-oaf luci-app-broadbandacc \
             luci-app-wifischedule luci-app-hd-idle
-          # .config heredoc 里加两行
+      # .config heredoc 里加两行
           CONFIG_PACKAGE_kmod-oaf=y
           CONFIG_PACKAGE_appfilter=y
       # ------------------------------------------------------------------
