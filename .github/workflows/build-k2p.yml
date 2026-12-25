@@ -180,16 +180,22 @@ jobs:
       # ------------------------------------------------------------------
       - name: 更新并安装 feeds
         run: |
+          set -x
           cd "$SRC"
           rm -rf feeds/.index tmp/.packageinfo
 
-          # 手动克隆 kiddin9 feed
-          git clone --depth=1 -b master \
-            https://github.com/kiddin9/kiddin9_packages.git feeds/kiddin9
+          # 正确地址 + 指定 main 分支
+          echo 'src-git kiddin9 https://github.com/kiddin9/op-packages.git;main' >> feeds.conf.default
+
+          # 单独更新 kiddin9 feed，失败立刻暴露
+          ./scripts/feeds update kiddin9
           ls feeds/kiddin9 | head
 
+          # 官方 feeds
           ./scripts/feeds update -a
           ./scripts/feeds install -a
+
+          # 补装第三方包
           ./scripts/feeds install \
             luci-app-cifs-mount luci-app-filebrowser-q luci-app-frps \
             luci-app-iptvhelper luci-app-oaf luci-app-broadbandacc \
